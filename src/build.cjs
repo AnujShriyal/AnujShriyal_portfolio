@@ -15,13 +15,13 @@ const link=(href,label,className)=>h('a',{href,className},label)
 const art=(file,alt='',className)=>h('img',{src:'art/'+file,alt,className,loading:'lazy',decoding:'async',...assets.responsive(file)})
 const lettering=(name,alt)=>h('img',{src:'art/'+name+'.svg',alt})
 const star=()=>h('i',{'aria-hidden':true,className:'star'})
-const projectLink=label=>link('projects.html',label)
+const projectLink=label=>link('/projects',label)
 function Nav({active}){
   const item=(href,label)=>h('a',{href,'aria-current':active===label?'page':undefined},label)
   return h('nav',{'aria-label':'Main'},
-    link('index.html',h('img',{src:'art/logo180.webp',alt:'Lord home'}),'logo'),
+    link('/',h('img',{src:'art/logo180.webp',alt:'Lord home'}),'logo'),
     h('button',{id:'toggle','aria-expanded':false,'aria-controls':'links'},'Menu'),
-    h('div',{id:'links'},item('index.html','Home'),item('projects.html','Projects'),item(design,'Designs'),item('about.html','About'),item('#contact','Contact')),
+    h('div',{id:'links'},item('/','Home'),item('/projects','Projects'),item(design,'Designs'),item('/about','About'),item('#contact','Contact')),
     link('#contact','Let’s Talk','talk'))
 }
 function Hero(){
@@ -62,7 +62,7 @@ function About(){
     h('div',null,title('about','About me'),
       h('p',null,'I’m Anuj, a final-year computer science student at Lokmanya Tilak College of Engineering in Navi Mumbai.'),
       h('p',null,'I started out making thumbnails and posters. After 50+ freelance designs, I still spend too long nudging type around in Photoshop. I also lead design for my college council.'),
-      h('p',null,'These days, I split my time between design and security.'),link('about.html','More about me ↗','inline')),
+      h('p',null,'These days, I split my time between design and security.'),link('/about','More about me ↗','inline')),
     h('div',{className:'driver'},art('quote.svg','It’s not luck, it’s ME.'),art('driver736.webp'),h('div',null,star())))
 }
 const years=[

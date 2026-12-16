@@ -4,9 +4,9 @@ const read = name=>fs.readFileSync('dist/'+name,'utf8').trimStart()
 const mime = {svg:'image/svg+xml',webp:'image/webp',pdf:'application/pdf'}
 for(const [source,dest] of [['index','Portfolio'],['projects','Projects'],['about','About']]){
 const page = read(source+'.html')
-  .replaceAll('href="index.html"','href="Portfolio.html"')
-  .replaceAll('href="projects.html"','href="Projects.html"')
-  .replaceAll('href="about.html"','href="About.html"')
+  .replaceAll('href="/"','href="Portfolio.html"')
+  .replaceAll('href="/projects"','href="Projects.html"')
+  .replaceAll('href="/about"','href="About.html"')
   .replace(/<link rel="preload"[^>]*>/g,'')
   .replace(/ srcSet="[^"]*"/gi,'')
   .replace('<link rel="stylesheet" href="style.css"/>',()=>'<style>'+read('style.css')+'</style>')

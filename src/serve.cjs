@@ -21,7 +21,13 @@ function encodingFor(header=''){
 
 async function serve(req,res){
   if(!['GET','HEAD'].includes(req.method)) return res.writeHead(405,{Allow:'GET, HEAD'}).end()
-  const name=req.url.split('?')[0].slice(1)||'index.html'
+  const route=req.url.split('?')[0]
+  const page=route.match(/^\/(index|projects|about)(?:\.html|\/)?$/)
+  if(page){
+    const canonical=page[1]==='index'?'/':'/'+page[1]
+    if(route!==canonical) return res.writeHead(308,{Location:canonical+req.url.slice(route.length)}).end()
+  }
+  const name=page?page[1]+'.html':route.slice(1)||'index.html'
   if(!/^(art\/)?[\w-]+\.(html|css|js|webp|svg|pdf)$/.test(name)) return res.writeHead(404).end()
   const file=path.join(__dirname,'..','dist',name)
   const ext=path.extname(file).slice(1)
