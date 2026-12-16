@@ -1,17 +1,18 @@
 process.env.NODE_ENV = 'production'
 const fs = require('node:fs')
+const write = require('./write.cjs')
 const {createElement:h} = require('react')
 const {renderToStaticMarkup} = require('react-dom/server')
 fs.mkdirSync('dist/art',{recursive:true})
-require('./art.cjs')
+const assets=require('./art.cjs')
 for(const path of ['src/style.css','src/interact.js','Resume/Anuj_Shriyal_resume.pdf']){
-  fs.copyFileSync(path,'dist/'+path.split('/').pop())
+  write('dist/'+path.split('/').pop(),fs.readFileSync(path))
 }
 const github='https://github.com/AnujShriyal'
 const design='https://lordxdesign.netlify.app/'
 const mail='mailto:shriyalanuj@gmail.com'
 const link=(href,label,className)=>h('a',{href,className},label)
-const art=(file,alt='',className)=>h('img',{src:'art/'+file,alt,className,loading:'lazy'})
+const art=(file,alt='',className)=>h('img',{src:'art/'+file,alt,className,loading:'lazy',decoding:'async',...assets.responsive(file)})
 const lettering=(name,alt)=>h('img',{src:'art/'+name+'.svg',alt})
 const star=()=>h('i',{'aria-hidden':true,className:'star'})
 const projectLink=label=>link('projects.html',label)
@@ -52,7 +53,7 @@ function Skills(){
         h('button',{key:i,'aria-pressed':i===0,'aria-controls':'list'+i},
           art('s'+i+'.svg',label),h('span',{'aria-hidden':true},'→')))),
       art('ridge1400.webp','','ridge')),
-    h('div',{className:'frame','aria-live':'polite'},
+    h('div',{className:'frame',style:{'--ornament':'url(art/frame1024.webp)'},'aria-live':'polite'},
       groups.map(([label,...items],i)=>h('div',{key:i,id:'list'+i,hidden:i!==0},
         h('h3',null,label),star(),h('ul',null,items.map(item=>h('li',{key:item},item)))))))
 }
@@ -84,7 +85,7 @@ function Footer(){
 }
 function WorkHero(){
  return h('header',{id:'home',className:'workHero'},
-   h('img',{className:'sky',src:'art/wings1920.webp',srcSet:'art/wings1200.webp 1200w, art/wings1920.webp 1920w',sizes:'100vw',fetchPriority:'high',alt:''}),
+   h('img',{className:'sky',src:'art/wings1920.webp',srcSet:'art/wings1200.webp 1200w, art/wings1920.webp 1920w',sizes:'(max-width:740px) 1200px, 100vw',fetchPriority:'high',alt:''}),
    h(Nav,{active:'Projects'}),
    h('div',{className:'rail'},star()),
    h('h1',null,lettering('script','Projects'),star()),
@@ -114,5 +115,5 @@ const page=h('html',{lang:'en'},h('head',null,h('meta',{charSet:'utf-8'}),
  h('body',null,h('div',{className:'light','aria-hidden':true},star()),h('div',{className:'progress','aria-hidden':true}),
     file==='index'?h(Hero):file==='projects'?h(WorkHero):h(AboutHero),
     content,h(Contact),h(Footer)))
-fs.writeFileSync('dist/'+file+'.html','<!doctype html>'+renderToStaticMarkup(page))
+write('dist/'+file+'.html','<!doctype html>'+renderToStaticMarkup(page))
 }

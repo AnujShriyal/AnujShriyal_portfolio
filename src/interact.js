@@ -7,7 +7,7 @@ function setMenu(open){
 }
 toggle.onclick = () => setMenu(toggle.getAttribute('aria-expanded') !== 'true')
 document.addEventListener('click',event=>{
-  if(!toggle.contains(event.target)) setMenu(false)
+  if(toggle.getAttribute('aria-expanded')==='true' && !toggle.contains(event.target)) setMenu(false)
 })
 document.addEventListener('keydown',event=>{
   if(event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true'){
@@ -43,6 +43,10 @@ buttons.forEach((button,index)=>{
   }
 })
 if(!reduced.matches && 'IntersectionObserver' in window){
+  const heroObserver=new IntersectionObserver(([entry])=>{
+    entry.target.classList.toggle('offscreen',!entry.isIntersecting)
+  })
+  heroObserver.observe(document.querySelector('header'))
   const observer = new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
@@ -85,12 +89,23 @@ if(motion){
 // Only track a fine pointer and let CSS handle compositing.
 const light=document.querySelector('.light')
 const finePointer=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
-function followPointer(e){
-  light.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'
-  light.classList.add('on')
-  light.classList.toggle('over',!!e.target.closest('a,button'))
+let nextPaint=0
+let pointer
+function followPointer(event){
+  pointer=event
+  if(nextPaint) return
+  nextPaint=requestAnimationFrame(()=>{
+    nextPaint=0
+    light.style.transform='translate3d('+pointer.clientX+'px,'+pointer.clientY+'px,0)'
+    light.classList.add('on')
+    light.classList.toggle('over',!!pointer.target.closest('a,button'))
+  })
 }
-function hideLight(){light.classList.remove('on')}
+function hideLight(){
+  cancelAnimationFrame(nextPaint)
+  nextPaint=0
+  light.classList.remove('on')
+}
 function syncPointer(){
   hideLight()
   if(finePointer.matches) document.addEventListener('pointermove',followPointer,{passive:true})

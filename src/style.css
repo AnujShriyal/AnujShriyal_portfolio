@@ -14,6 +14,7 @@ header:before{content:"";z-index:-1;background:linear-gradient(90deg,#05050780,t
 nav,#links,.actions,.options button,h2{display:flex;align-items:center}
 nav{margin:0 2.7% 0 3%;padding-top:1.45%;justify-content:space-between;position:relative;z-index:3}
 .logo{width:5.1%}
+.logo img,.signature img{aspect-ratio:1}
 #links{width:67%;justify-content:space-between}
 #links a{position:relative;padding:.45em 0}
 #links a:after{content:"";position:absolute;bottom:.18em;left:-8%;width:116%;height:2px;background:var(--red);transform:scaleX(0);transition:transform .3s}
@@ -54,7 +55,7 @@ h2{font:bold clamp(40px,4.3vw,72px)/1 Georgia,serif}
 .options button:is([aria-pressed=true],:hover) img{opacity:1}
 .options button:is([aria-pressed=true],:hover) span{transform:rotate(0deg) translateX(.1em);color:white}
 .frame{position:relative;text-align:center;width:89%;margin:9% auto 0;overflow:clip;padding:20% 11%;font:clamp(17px,1.7vw,28px)/1.65 Georgia,serif}
-.frame:before{content:"";position:absolute;inset:0;pointer-events:none;border-style:solid;border-width:clamp(62px,8vw,138px);border-image:url(art/frame1024.webp) 242 stretch}
+.frame:before{content:"";position:absolute;inset:0;pointer-events:none;border-style:solid;border-width:clamp(62px,8vw,138px);border-image:var(--ornament) 242 stretch}
 .frame h3{font-size:1.19em;line-height:1.2}
 .frame i{margin:.65em auto;width:.85em}
 ul{list-style:none;padding:0}
@@ -71,7 +72,7 @@ ul{list-style:none;padding:0}
 #timeline h2{justify-content:center}
 em{color:var(--red);font-style:normal}
 .history{position:relative;margin-top:4vw;display:grid;grid-template-columns:34% 32% 34%;text-align:left;row-gap:1vw}
-.history img{position:absolute;left:32%;width:36%;top:1%;transform:rotate(180deg)}
+.history img{aspect-ratio:936/950;position:absolute;left:32%;width:36%;top:1%;transform:rotate(180deg)}
 article{grid-column:1}
 .history article:nth-of-type(even){grid-column:3;text-align:right}
 .history article:nth-of-type(2){grid-row:2}
@@ -402,6 +403,7 @@ body{background-image:radial-gradient(ellipse at 0 40%,#8b152413,transparent 37%
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.038;
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
 .light{display:none}
+header.offscreen .dust b,header.offscreen .star,header.offscreen .descend{animation-play-state:paused}
 .progress{box-shadow:0 0 12px #dd192f99}
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
  .light{display:grid;place-items:center;position:fixed;pointer-events:none;top:0;left:0;z-index:8;width:480px;height:480px;translate:-50% -50%;background:radial-gradient(#d41f3018,transparent 70%);opacity:0;transition:opacity .35s}
@@ -460,4 +462,3 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;opaci
  .mailbox a{font-size:clamp(17px,5.2vw,26px)}
  .connect:before{background:radial-gradient(ellipse 70% 30% at 33% 20%,#9c122725,transparent)}
 }
-

@@ -40,7 +40,7 @@ module.exports = ({link,star,art,design,github})=>{
           h(Icon,{index:i}),h('div',{className:'role'},h('h3',null,title),h('strong',null,place),h('p',null,text)),
           h('span',{className:'period'},period)))),
       h('div',{className:'bamboo'},
-        h('img',{loading:'lazy',alt:'',src:'art/ink1920.webp',srcSet:'art/ink960.webp 960w, art/ink1920.webp 1920w',sizes:'100vw'}),
+        h('img',{loading:'lazy',alt:'',src:'art/ink1920.webp',srcSet:'art/ink960.webp 960w, art/ink1120.webp 1120w, art/ink1920.webp 1920w',sizes:'(max-width:740px) 140vw, 100vw'}),
         art('trying.svg','At least I’m trying.')))
   }
   return {Projects,Bio}
